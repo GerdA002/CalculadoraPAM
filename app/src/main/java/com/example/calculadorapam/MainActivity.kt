@@ -17,7 +17,10 @@ class MainActivity : AppCompatActivity() {
     private var operador=""
     private var nuevaOperacion= false
 
+    private var operacionTexto = ""
+
     override fun onCreate(savedInstanceState: Bundle?){
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
@@ -35,7 +38,6 @@ class MainActivity : AppCompatActivity() {
         val btn8 = findViewById<Button>(R.id.btn8)
         val btn9 = findViewById<Button>(R.id.btn9)
         val btnPunto = findViewById<Button>(R.id.btnPunto)
-        val btnSigno = findViewById<Button>(R.id.btnSigno)
         val btnSumar = findViewById<Button>(R.id.btnSumar)
         val btnRestar = findViewById<Button>(R.id.btnRestar)
         val btnMultiplicar = findViewById<Button>(R.id.btnMultiplicar)
@@ -44,6 +46,56 @@ class MainActivity : AppCompatActivity() {
         val btnCUadrado = findViewById<Button>(R.id.btnCuadrado)
         val btnIgual = findViewById<Button>(R.id.btnIgual)
         val btnLimpiar = findViewById<Button>(R.id.btnLimpiar)
+        val btnBorrarUno =findViewById<Button>(R.id.btnBorrarUno)
+
+        // RAÍZ CUADRADA
+                btnRaiz.setOnClickListener {
+                    if (numeroActual.isNotEmpty()) {
+                        val num = numeroActual.toDouble()
+                        if (num >= 0) {
+                            val resultado = kotlin.math.sqrt(num)
+                            operacionTexto = "√($numeroActual)"
+                            numeroActual = resultado.toString()
+                            actualizarDisplay(numeroActual)
+                            tvResultado.text = "$operacionTexto = $numeroActual"
+                            nuevaOperacion = true
+                        } else {
+                            tvResultado.text = "Error"
+                        }
+                    }
+                }
+
+        // CUADRADO
+                btnCUadrado.setOnClickListener {
+                    if (numeroActual.isNotEmpty()) {
+                        val num = numeroActual.toDouble()
+                        val resultado = num * num
+                        operacionTexto = "($numeroActual)^2"
+                        numeroActual = resultado.toString()
+                        actualizarDisplay(numeroActual)
+                        tvResultado.text = "$operacionTexto = $numeroActual"
+                        nuevaOperacion = true
+                    }
+                }
+
+        // LIMPIAR TODO
+                btnLimpiar.setOnClickListener {
+                    numeroActual = ""
+                    numeroAlmacenado = ""
+                    operador = ""
+                    operacionTexto = ""
+                    nuevaOperacion = false
+                    tvResultado.text = "0"
+                }
+
+        // BORRAR ÚLTIMO DÍGITO
+                btnBorrarUno.setOnClickListener {
+                    if (numeroActual.isNotEmpty()) {
+                        numeroActual = numeroActual.dropLast(1)
+                        if (numeroActual.isEmpty()) numeroActual = "0"
+                        actualizarDisplay(numeroActual)
+                    }
+                }
 
         //Números
         val numeros = listOf(btn0, btn1, btn2,btn3,btn4,btn5,btn6,btn7,btn8,btn9)
@@ -67,19 +119,18 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        btnSigno.setOnClickListener {
-            if(numeroActual.isNotEmpty() && numeroActual != "0"){
-                if(numeroActual.startsWith("-")){
-                    numeroActual = numeroActual.substring(1)
-                }else{
-                    numeroActual = "-$numeroActual"
-                }
-                actualizarDisplay(numeroActual)
-            }
-        }
 
         btnSumar.setOnClickListener {setOperador("+")}
-        btnRestar.setOnClickListener {setOperador("-")}
+
+        //mejora de bton rstar para eliminacion del btn +/-
+        btnRestar.setOnClickListener {
+            if (numeroActual.isEmpty()) {
+                numeroActual = "-"
+                actualizarDisplay(numeroActual)
+            } else {
+                setOperador("-")
+            }
+        }
         btnMultiplicar.setOnClickListener {setOperador("*")}
         btnDividir.setOnClickListener { setOperador("/") }
 
@@ -104,7 +155,8 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     numeroActual = resultado.toString()
-                    actualizarDisplay(numeroActual)
+                    // modifica el display para un mejor control de las operaciones
+                    tvResultado.text = "$numeroAlmacenado $operador $num2 = $numeroActual"
                     numeroAlmacenado = numeroActual
                     nuevaOperacion = true
                     operador = ""
@@ -115,6 +167,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // funcion para manejo de operaciones en el display
     private fun setOperador(op: String){
         if(numeroActual.isNotEmpty()){
             if(numeroAlmacenado.isEmpty()){
@@ -124,17 +177,23 @@ class MainActivity : AppCompatActivity() {
                     val num1 = numeroAlmacenado.toDouble()
                     val num2 = numeroActual.toDouble()
                     var resultado = 0.0
+
                     when (operador){
                         "+" -> resultado = num1 + num2
                         "-" -> resultado = num1 - num2
                         "*" -> resultado = num1 * num2
                         "/" -> if(num2 !=0.0) resultado = num1 / num2
                     }
+
                     numeroAlmacenado = resultado.toString()
                     actualizarDisplay(numeroAlmacenado)
+
                 }catch (e: Exception){}
             }
+
             operador = op
+            operacionTexto = "$numeroAlmacenado $operador"
+            tvResultado.text = operacionTexto
             nuevaOperacion = true
         }
     }

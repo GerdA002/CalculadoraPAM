@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFFFFF"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#FFFFFF">
+    android:padding="16dp">
+
+    <!-- Fila 1 -->
 
     <TextView
         android:id="@+id/tvResultado"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_width="378dp"
+        android:layout_height="181dp"
+        android:layout_marginTop="25dp"
         android:background="#F5F5F5"
         android:gravity="end|center_vertical"
         android:padding="16dp"
         android:text="0"
+        android:textColor="#000000"
         android:textSize="40sp"
-        android:textStyle="bold"
-        android:textColor="#000000" />
+        android:textStyle="bold" />
 
-    <!-- Fila 1 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -27,31 +30,21 @@
         <Button
             android:id="@+id/btnLimpiar"
             android:layout_width="0dp"
-            android:layout_height="80dp"
-            android:layout_weight="1"
+            android:layout_height="84dp"
             android:layout_margin="4dp"
-            android:background="#FF5722"
+            android:layout_weight="1"
+            android:background="@color/design_default_color_error"
             android:text="C"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp" />
-
-        <Button
-            android:id="@+id/btnSigno"
-            android:layout_width="0dp"
-            android:layout_height="80dp"
-            android:layout_weight="1"
-            android:layout_margin="4dp"
-            android:background="#757575"
-            android:text="+/-"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp" />
+            android:textColor="#000000"
+            android:textSize="24sp"
+            app:rippleColor="@color/design_default_color_error" />
 
         <Button
             android:id="@+id/btnRaiz"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#757575"
             android:text="√"
             android:textColor="#FFFFFF"
@@ -61,10 +54,21 @@
             android:id="@+id/btnCuadrado"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#757575"
             android:text="x²"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/btnDividir"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="#1976D2"
+            android:text="/"
             android:textColor="#FFFFFF"
             android:textSize="24sp" />
     </LinearLayout>
@@ -79,8 +83,8 @@
             android:id="@+id/btn7"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="7"
             android:textColor="#000000"
@@ -90,8 +94,8 @@
             android:id="@+id/btn8"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="8"
             android:textColor="#000000"
@@ -101,21 +105,21 @@
             android:id="@+id/btn9"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="9"
             android:textColor="#000000"
             android:textSize="24sp" />
 
         <Button
-            android:id="@+id/btnDividir"
+            android:id="@+id/btnMultiplicar"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#1976D2"
-            android:text="/"
+            android:text="*"
             android:textColor="#FFFFFF"
             android:textSize="24sp" />
     </LinearLayout>
@@ -130,8 +134,8 @@
             android:id="@+id/btn4"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="4"
             android:textColor="#000000"
@@ -141,8 +145,8 @@
             android:id="@+id/btn5"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="5"
             android:textColor="#000000"
@@ -152,21 +156,21 @@
             android:id="@+id/btn6"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="6"
             android:textColor="#000000"
             android:textSize="24sp" />
 
         <Button
-            android:id="@+id/btnMultiplicar"
+            android:id="@+id/btnRestar"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#1976D2"
-            android:text="*"
+            android:text="-"
             android:textColor="#FFFFFF"
             android:textSize="24sp" />
     </LinearLayout>
@@ -181,8 +185,8 @@
             android:id="@+id/btn1"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="1"
             android:textColor="#000000"
@@ -192,8 +196,8 @@
             android:id="@+id/btn2"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="2"
             android:textColor="#000000"
@@ -203,21 +207,21 @@
             android:id="@+id/btn3"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="3"
             android:textColor="#000000"
             android:textSize="24sp" />
 
         <Button
-            android:id="@+id/btnRestar"
+            android:id="@+id/btnSumar"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#1976D2"
-            android:text="-"
+            android:text="+"
             android:textColor="#FFFFFF"
             android:textSize="24sp" />
     </LinearLayout>
@@ -232,8 +236,8 @@
             android:id="@+id/btn0"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="0"
             android:textColor="#000000"
@@ -243,34 +247,38 @@
             android:id="@+id/btnPunto"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#E0E0E0"
             android:text="."
             android:textColor="#000000"
             android:textSize="24sp" />
 
         <Button
-            android:id="@+id/btnSumar"
-            android:layout_width="0dp"
+            android:id="@+id/btnBorrarUno"
+            android:layout_width="10dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
-            android:background="#1976D2"
-            android:text="+"
+            android:layout_weight="1"
+            android:background="#FF5722"
             android:textColor="#FFFFFF"
-            android:textSize="24sp" />
+            android:textSize="24sp"
+            app:icon="@android:drawable/ic_input_delete"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
+
 
         <Button
             android:id="@+id/btnIgual"
             android:layout_width="0dp"
             android:layout_height="80dp"
-            android:layout_weight="1"
             android:layout_margin="4dp"
+            android:layout_weight="1"
             android:background="#388E3C"
             android:text="="
             android:textColor="#FFFFFF"
             android:textSize="24sp" />
+
     </LinearLayout>
 
 </LinearLayout>
